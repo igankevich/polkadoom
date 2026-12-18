@@ -19,6 +19,9 @@ doom_build() {
 }
 
 corevm_dist_install() {
+	sudo -n apt-get -qq update
+	sudo -n apt-get -qq install -y clang-20 lld-20 llvm-20
+    export PATH=/usr/lib/llvm-20/bin:"$PATH"
 	rustup component add rust-src
     cargo install --git https://github.com/paritytech/polkaports --tag 0.1.1 corevm-dist
     corevm-dist install
