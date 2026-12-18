@@ -20,7 +20,7 @@ doom_build() {
 
 corevm_dist_install() {
 	rustup component add rust-src
-    cargo install --git https://github.com/paritytech/polkaports --branch ivan/corevm-dist corevm-dist
+    cargo install --git https://github.com/paritytech/polkaports --tag 0.1.1
     corevm-dist install
     . ~/.corevm/env
 }
