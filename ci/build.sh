@@ -5,7 +5,7 @@ main() {
 	workdir="$(mktemp -d)"
 	trap cleanup EXIT
 	root="$PWD"
-	polkaports_install corevm
+	corevm_dist_install
 	doom_build
 }
 
@@ -18,26 +18,11 @@ doom_build() {
 	make -j
 }
 
-polkaports_install() {
-	sudo -n apt-get -qq update
-	sudo -n apt-get -qq install -y clang-20 lld-20 llvm-20 autotools-dev
-    export PATH=/usr/lib/llvm-20/bin:"$PATH"
+corevm_dist_install() {
 	rustup component add rust-src
-	git clone --recurse-submodules https://github.com/paritytech/polkaports "$workdir"/polkaports
-	cd "$workdir"/polkaports
-	env CC=clang-20 \
-        CXX=clang++-20 \
-		LD=clang-20 \
-		LLD=lld-20 \
-		AR=llvm-ar-20 \
-		AS=llvm-as-20 \
-		NM=llvm-nm-20 \
-		STRIP=llvm-strip-20 \
-		OBJCOPY=llvm-objcopy-20 \
-		OBJDUMP=llvm-objdump-20 \
-		RANLIB=llvm-ranlib-20 \
-		./setup.sh
-	. ./activate.sh corevm
+    cargo install --git https://github.com/paritytech/polkaports --branch ivan/corevm-dist corevm-dist
+    corevm-dist install
+    . ~/.corevm/env
 }
 
 cleanup() {
